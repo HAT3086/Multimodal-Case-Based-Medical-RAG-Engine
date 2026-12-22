@@ -1,0 +1,59 @@
+{
+  "total_images": 2050,
+  "index_images": 1605,
+  "test_images": 445,
+  "test_records_with_index_text": 0,
+  "index_records_missing_index_text": 0,
+  "forbidden_query_prefix_violations": 0,
+  "empty_query_text_images": 0,
+  "word_counts": {
+    "query_text_clinical_index": {
+      "count": 1605,
+      "min": 1.0,
+      "median": 30.0,
+      "mean": 46.17,
+      "p90": 98.0,
+      "max": 398.0
+    },
+    "query_text_clinical_test": {
+      "count": 445,
+      "min": 6.0,
+      "median": 23.0,
+      "mean": 34.42,
+      "p90": 77.0,
+      "max": 248.0
+    },
+    "index_text_full": {
+      "count": 1605,
+      "min": 16.0,
+      "median": 125.0,
+      "mean": 142.66,
+      "p90": 232.6,
+      "max": 529.0
+    },
+    "index_text_compact": {
+      "count": 1605,
+      "min": 7.0,
+      "median": 48.0,
+      "mean": 45.8,
+      "p90": 48.0,
+      "max": 48.0
+    }
+  },
+  "raw_history_diagnosis_mention_check": {
+    "test_cases_checked": 135,
+    "test_cases_verbatim_diag_in_history_exam": 2,
+    "examples": [
+      {
+        "case_id": "MPX1321",
+        "diagnosis": "Coarctation of the Aorta",
+        "query_excerpt": "11-year-old female. History: 11 y.o. girl with systemic hypertension and a murmur. Exam: \u2022 Blood pressure in right arm 140/90 and in right leg 118/66. \u2022 HEENT: Normocephalic, atrau"
+      },
+      {
+        "case_id": "MPX2128",
+        "diagnosis": "Enchondroma",
+        "query_excerpt": "31-year-old female. History: The patient is a 31 year old AAF who, after twisting her knee while running, initially presented with a one month history of focal pain and stiffness t"
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+# Multimodal Case-Based Medical RAG Engine (`medrag`)
+
+When clinicians encounter an ambiguous scan, retrieving visually and clinically similar confirmed cases is far more reliable than relying on a model's parametric memory alone.
+
+This project builds a reproducible **hybrid multimodal retrieval + grounded VLM synthesis engine** over **MedPix 2.0** (real, de-identified CT and MR clinical cases), designed both as a portfolio engineering showcase and a research foundation for medical AI benchmarking.
+
+See [ROADMAP.md](ROADMAP.md) for the live 4-week milestone tracker.
+
+---
+
+## Project Status
+
+- **Week 1 — Foundations, Data Audit & Leak-Free Splits:** **Done (7/7)**
+- **Week 2 — Dual Encoders (`BiomedCLIP` + `MedSigLIP-448`), BM25 & Qdrant Hybrid Retrieval:** Not Started
+- **Week 3 — FastAPI Service, Grounded VLM Synthesis & Citation Verification:** Not Started
+- **Week 4 — Research Ablations, PACS-Style React UI & Final Report:** Not Started
+
+---
+
+## Quickstart (Environment Setup)
+
+Requires Python 3.11–3.12 (managed via [`uv`](https://docs.astral.sh/uv/)).
+
+```powershell
+# 1. Create virtualenv and install CUDA PyTorch + dependencies
+uv venv --python 3.12 .venv
+uv pip install --python .venv\Scripts\python.exe torch torchvision --index-url https://download.pytorch.org/whl/cu126
+uv pip install --python .venv\Scripts\python.exe -e .
+
+# 2. Configure environment (optional: Qdrant defaults to auto server -> local disk fallback)
+Copy-Item .env.example .env
+
+# 3. (Optional) Start Qdrant vector DB server with Docker
+docker compose up -d
+```
+
+---
+
+## Reproducible Week 1 Data Pipeline
+
+Run the entire MedPix 2.0 acquisition, integrity audit, patient-level splitting, strict text-separation build, and multi-granularity coverage report in one command:
+
+```powershell
+.venv\Scripts\python.exe scripts\run_week1_pipeline.py
+.venv\Scripts\pytest.exe -v
+```
+
+*(Raw medical images in `data/raw/` and generated JSONL files are gitignored; the dataset is fetched cleanly from `CHILab1/MedPix-2.0`.)*
+
+---
+
+## Verified Week 1 Findings (MedPix 2.0)
+
+| Metric | Verified Value | Engineering / Research Implication |
+|---|---|---|
+| **Cases / Images** | `671` patients / `2,050` PNGs (`0` missing, `0` corrupt) | Clean baseline with `1,762` RGB & `288` RGBA slices (always `.convert("RGB")`) |
+| **Multi-image / Dual-modality** | `445/671` (**66.3%**) have `>=2` slices; **77** span CT **+** MR | Strict patient-level (`U_id`) split & case deduplication required |
+| **Modality balance** | CT `1,062` (**51.8%**), MR `988` (**48.2%**) | Balanced across 28 sequence/contrast variants (`68.5%` axial) |
+| **Leak-free 80/20 split** | `536` index (`1,605` imgs) / `135` test (`445` imgs) | `0` leaked patients, `0` leaked images; 19.5%–20.4% test share per stratum |
+| **Diagnosis long-tail** | `603` unique norm diagnoses (**91.5%** singletons) | Exact-diagnosis ceiling is `23/135` (`17.0%`); benchmarks must be multi-granularity |
+| **Text separation** | `0` test records carry index text; `<=48`-word MedSigLIP view | Prevents label leakage & respects BiomedCLIP (256 tok) vs. MedSigLIP (64 tok) budgets |
+
+Full generated reports:
+- [docs/medpix2_data_audit.md](docs/medpix2_data_audit.md) — full schema, integrity, modality, organ, ACR, missingness, text-length, and long-tail audit
+- [docs/split_coverage_report.md](docs/split_coverage_report.md) — case-level, image-level, and metadata-filtered oracle ceilings
+
+---
+
+## Dataset Citation
+
+If you use MedPix 2.0, please cite the original authors:
+
+```bibtex
+@article{siragusa2025medpix20comprehensivemultimodal,
+  title={MedPix 2.0: A Comprehensive Multimodal Biomedical Data set for Advanced AI Applications with Retrieval Augmented Generation and Knowledge Graphs},
+  author={Irene Siragusa and Salvatore Contino and Massimo La Ciura and Rosario Alicata and Roberto Pirrone},
+  journal={Data Science and Engineering},
+  pages={1--17},
+  year={2025},
+  publisher={Springer},
+  doi={https://doi.org/10.1007/s41019-025-00297-8}
+}
+```
+
+## Disclaimer
+
+This repository is a research and educational decision-support prototype built on public, de-identified teaching data. It is **not** a medical device and is **not** intended for direct clinical diagnosis or patient care.

@@ -1,0 +1,31 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment variables & secrets
+.env
+.env.local
+
+# Datasets, vector indices, and caches (never commit raw medical images or DB files)
+data/raw/
+data/processed/*.jsonl
+data/qdrant_local/
+data/qdrant_storage/
+data/cache/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

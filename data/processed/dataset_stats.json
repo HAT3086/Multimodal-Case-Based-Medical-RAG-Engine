@@ -1,0 +1,744 @@
+{
+  "dataset_name": "MedPix 2.0",
+  "source": "https://github.com/CHILab1/MedPix-2.0",
+  "seed": 42,
+  "test_size": 0.2,
+  "stratify_by": "primary_location_category|modality_profile (fallback: primary_location_category)",
+  "total_cases": 671,
+  "total_images": 2050,
+  "leaked_case_ids": 0,
+  "leaked_image_ids": 0,
+  "splits": {
+    "index": {
+      "cases": 536,
+      "images": 1605
+    },
+    "test": {
+      "cases": 135,
+      "images": 445
+    }
+  },
+  "modalities": {
+    "CT": 1062,
+    "MR": 988
+  },
+  "location_categories": {
+    "Head": 884,
+    "Spine and Muscles": 355,
+    "Thorax": 334,
+    "Abdomen": 319,
+    "Reproductive and Urinary System": 158
+  },
+  "locations": {
+    "Brain and Neuro": 631,
+    "Musculoskeletal": 270,
+    "Chest, Pulmonary": 222,
+    "Gastrointestinal": 200,
+    "Genitourinary": 151,
+    "Head and Neck": 93,
+    "Spine": 85,
+    "Vascular": 73,
+    "Generalized": 66,
+    "Cardiovascular": 65,
+    "Eye and Orbit": 56,
+    "Abdomen": 47,
+    "Nerve, central": 39,
+    "Breast and Mammography": 18,
+    "Ophthalmology": 10,
+    "Endocrine": 7,
+    "Hematopoietic": 6,
+    "Pathology": 5,
+    "Nerve, peripheral": 2,
+    "Bethesda, MD": 2,
+    "Dental, Oral, or Tooth": 1,
+    "Unknown": 1
+  },
+  "planes": {
+    "Axial": 1404,
+    "Coronal": 275,
+    "Sagittal": 253,
+    "Multiple or Montage": 21,
+    "3D Reconstruction": 19,
+    "Transverse": 16,
+    "Other View (see caption)": 14,
+    "NOS - Not specified": 12,
+    "Lateral": 10,
+    "Photograph": 8,
+    "Frontal": 6,
+    "Gross Pathology": 4,
+    "AP": 4,
+    "PA": 2,
+    "Drawing": 1,
+    "Unknown": 1
+  },
+  "topic_categories": {
+    "Congenital, malformation": 56,
+    "Trauma": 54,
+    "Neoplasm, benign": 49,
+    "Vascular": 39,
+    "Neoplasm, carcinoma": 36,
+    "Neoplasm, glial": 25,
+    "Unsure": 23,
+    "Idiopathic or Unknown": 18,
+    "Congenital, genetic": 18,
+    "Neoplasm, NOS": 18,
+    "Obstruction or Stenosis": 15,
+    "Neoplasm, non-glial": 15,
+    "Differential Diagnosis": 14,
+    "Neoplasm, metastatic": 14,
+    "Neoplasm, malignant (NOS)": 13,
+    "Clinical Exam Finding or Sign": 13,
+    "Infection, bacteria": 12,
+    "Inflammatory, NOS": 11,
+    "Cyst, benign": 11,
+    "Hypoxic or Ischemic": 9
+  },
+  "split_distributions": {
+    "index_modalities": {
+      "CT": 832,
+      "MR": 773
+    },
+    "test_modalities": {
+      "CT": 230,
+      "MR": 215
+    },
+    "index_location_categories": {
+      "Head": 696,
+      "Spine and Muscles": 289,
+      "Abdomen": 252,
+      "Thorax": 249,
+      "Reproductive and Urinary System": 119
+    },
+    "test_location_categories": {
+      "Head": 188,
+      "Thorax": 85,
+      "Abdomen": 67,
+      "Spine and Muscles": 66,
+      "Reproductive and Urinary System": 39
+    }
+  },
+  "test_coverage_in_index": {
+    "case_level": {
+      "location_category": {
+        "test_total": 135,
+        "test_with_label": 135,
+        "feasible_count": 135,
+        "oracle_ceiling_all_pct": 100.0,
+        "coverage_of_labeled_pct": 100.0,
+        "mean_matching_index_cases": 123.44,
+        "unique_index_labels": 5,
+        "unique_test_labels": 5,
+        "overlapping_labels": 5,
+        "label": "Macro Organ (Location Category)"
+      },
+      "location": {
+        "test_total": 135,
+        "test_with_label": 135,
+        "feasible_count": 135,
+        "oracle_ceiling_all_pct": 100.0,
+        "coverage_of_labeled_pct": 100.0,
+        "mean_matching_index_cases": 63.67,
+        "unique_index_labels": 21,
+        "unique_test_labels": 15,
+        "overlapping_labels": 15,
+        "label": "Fine Anatomical Location"
+      },
+      "acr_prefix": {
+        "test_total": 135,
+        "test_with_label": 130,
+        "feasible_count": 129,
+        "oracle_ceiling_all_pct": 95.56,
+        "coverage_of_labeled_pct": 99.23,
+        "mean_matching_index_cases": 72.08,
+        "unique_index_labels": 27,
+        "unique_test_labels": 14,
+        "overlapping_labels": 13,
+        "label": "ACR Anatomical Prefix"
+      },
+      "topic_category": {
+        "test_total": 135,
+        "test_with_label": 135,
+        "feasible_count": 132,
+        "oracle_ceiling_all_pct": 97.78,
+        "coverage_of_labeled_pct": 97.78,
+        "mean_matching_index_cases": 18.54,
+        "unique_index_labels": 67,
+        "unique_test_labels": 47,
+        "overlapping_labels": 44,
+        "label": "Topic Category (Pathology Class)"
+      },
+      "topic_title_norm": {
+        "test_total": 135,
+        "test_with_label": 135,
+        "feasible_count": 30,
+        "oracle_ceiling_all_pct": 22.22,
+        "coverage_of_labeled_pct": 22.22,
+        "mean_matching_index_cases": 1.47,
+        "unique_index_labels": 475,
+        "unique_test_labels": 127,
+        "overlapping_labels": 24,
+        "label": "Topic Title (Normalized)"
+      },
+      "diagnosis_norm": {
+        "test_total": 135,
+        "test_with_label": 135,
+        "feasible_count": 23,
+        "oracle_ceiling_all_pct": 17.04,
+        "coverage_of_labeled_pct": 17.04,
+        "mean_matching_index_cases": 1.26,
+        "unique_index_labels": 494,
+        "unique_test_labels": 130,
+        "overlapping_labels": 21,
+        "label": "Exact Diagnosis (Normalized)"
+      }
+    },
+    "image_level": {
+      "location_category": {
+        "test_total": 445,
+        "test_with_label": 445,
+        "feasible_count": 445,
+        "oracle_ceiling_all_pct": 100.0,
+        "coverage_of_labeled_pct": 100.0,
+        "mean_matching_index_cases": 130.16,
+        "unique_index_labels": 5,
+        "unique_test_labels": 5,
+        "overlapping_labels": 5,
+        "label": "Macro Organ (Location Category)"
+      },
+      "location": {
+        "test_total": 445,
+        "test_with_label": 445,
+        "feasible_count": 445,
+        "oracle_ceiling_all_pct": 100.0,
+        "coverage_of_labeled_pct": 100.0,
+        "mean_matching_index_cases": 65.59,
+        "unique_index_labels": 21,
+        "unique_test_labels": 15,
+        "overlapping_labels": 15,
+        "label": "Fine Anatomical Location"
+      },
+      "acr_prefix": {
+        "test_total": 445,
+        "test_with_label": 417,
+        "feasible_count": 413,
+        "oracle_ceiling_all_pct": 92.81,
+        "coverage_of_labeled_pct": 99.04,
+        "mean_matching_index_cases": 79.42,
+        "unique_index_labels": 23,
+        "unique_test_labels": 13,
+        "overlapping_labels": 12,
+        "label": "ACR Anatomical Prefix"
+      },
+      "topic_category": {
+        "test_total": 445,
+        "test_with_label": 445,
+        "feasible_count": 432,
+        "oracle_ceiling_all_pct": 97.08,
+        "coverage_of_labeled_pct": 97.08,
+        "mean_matching_index_cases": 18.79,
+        "unique_index_labels": 67,
+        "unique_test_labels": 47,
+        "overlapping_labels": 44,
+        "label": "Topic Category (Pathology Class)"
+      },
+      "topic_title_norm": {
+        "test_total": 445,
+        "test_with_label": 445,
+        "feasible_count": 91,
+        "oracle_ceiling_all_pct": 20.45,
+        "coverage_of_labeled_pct": 20.45,
+        "mean_matching_index_cases": 1.55,
+        "unique_index_labels": 475,
+        "unique_test_labels": 127,
+        "overlapping_labels": 24,
+        "label": "Topic Title (Normalized)"
+      },
+      "diagnosis_norm": {
+        "test_total": 445,
+        "test_with_label": 445,
+        "feasible_count": 77,
+        "oracle_ceiling_all_pct": 17.3,
+        "coverage_of_labeled_pct": 17.3,
+        "mean_matching_index_cases": 1.17,
+        "unique_index_labels": 494,
+        "unique_test_labels": 130,
+        "overlapping_labels": 21,
+        "label": "Exact Diagnosis (Normalized)"
+      }
+    },
+    "filtered_image_ceilings": {
+      "location_category": {
+        "label": "Macro Organ (Location Category)",
+        "unfiltered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 445,
+          "oracle_ceiling_all_pct": 100.0,
+          "coverage_of_labeled_pct": 100.0
+        },
+        "modality_filtered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 445,
+          "oracle_ceiling_all_pct": 100.0,
+          "coverage_of_labeled_pct": 100.0
+        },
+        "modality_and_organ_filtered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 445,
+          "oracle_ceiling_all_pct": 100.0,
+          "coverage_of_labeled_pct": 100.0
+        }
+      },
+      "location": {
+        "label": "Fine Anatomical Location",
+        "unfiltered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 445,
+          "oracle_ceiling_all_pct": 100.0,
+          "coverage_of_labeled_pct": 100.0
+        },
+        "modality_filtered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 445,
+          "oracle_ceiling_all_pct": 100.0,
+          "coverage_of_labeled_pct": 100.0
+        },
+        "modality_and_organ_filtered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 443,
+          "oracle_ceiling_all_pct": 99.55,
+          "coverage_of_labeled_pct": 99.55
+        }
+      },
+      "acr_prefix": {
+        "label": "ACR Anatomical Prefix",
+        "unfiltered": {
+          "test_total": 445,
+          "test_with_label": 417,
+          "feasible_count": 413,
+          "oracle_ceiling_all_pct": 92.81,
+          "coverage_of_labeled_pct": 99.04
+        },
+        "modality_filtered": {
+          "test_total": 445,
+          "test_with_label": 417,
+          "feasible_count": 413,
+          "oracle_ceiling_all_pct": 92.81,
+          "coverage_of_labeled_pct": 99.04
+        },
+        "modality_and_organ_filtered": {
+          "test_total": 445,
+          "test_with_label": 417,
+          "feasible_count": 397,
+          "oracle_ceiling_all_pct": 89.21,
+          "coverage_of_labeled_pct": 95.2
+        }
+      },
+      "topic_category": {
+        "label": "Topic Category (Pathology Class)",
+        "unfiltered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 432,
+          "oracle_ceiling_all_pct": 97.08,
+          "coverage_of_labeled_pct": 97.08
+        },
+        "modality_filtered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 405,
+          "oracle_ceiling_all_pct": 91.01,
+          "coverage_of_labeled_pct": 91.01
+        },
+        "modality_and_organ_filtered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 341,
+          "oracle_ceiling_all_pct": 76.63,
+          "coverage_of_labeled_pct": 76.63
+        }
+      },
+      "topic_title_norm": {
+        "label": "Topic Title (Normalized)",
+        "unfiltered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 91,
+          "oracle_ceiling_all_pct": 20.45,
+          "coverage_of_labeled_pct": 20.45
+        },
+        "modality_filtered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 78,
+          "oracle_ceiling_all_pct": 17.53,
+          "coverage_of_labeled_pct": 17.53
+        },
+        "modality_and_organ_filtered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 76,
+          "oracle_ceiling_all_pct": 17.08,
+          "coverage_of_labeled_pct": 17.08
+        }
+      },
+      "diagnosis_norm": {
+        "label": "Exact Diagnosis (Normalized)",
+        "unfiltered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 77,
+          "oracle_ceiling_all_pct": 17.3,
+          "coverage_of_labeled_pct": 17.3
+        },
+        "modality_filtered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 71,
+          "oracle_ceiling_all_pct": 15.96,
+          "coverage_of_labeled_pct": 15.96
+        },
+        "modality_and_organ_filtered": {
+          "test_total": 445,
+          "test_with_label": 445,
+          "feasible_count": 61,
+          "oracle_ceiling_all_pct": 13.71,
+          "coverage_of_labeled_pct": 13.71
+        }
+      }
+    },
+    "unseen_test_topic_categories_count": 3,
+    "unseen_test_topic_categories": [
+      {
+        "topic_category": "Cardiac & Renal",
+        "test_cases": 1
+      },
+      {
+        "topic_category": "Fistula or Shunt",
+        "test_cases": 1
+      },
+      {
+        "topic_category": "Technique/Modality",
+        "test_cases": 1
+      }
+    ],
+    "feasible_exact_diagnosis_test_cases": [
+      {
+        "test_case_id": "MPX1045",
+        "diagnosis": "Horseshoe kidney",
+        "diagnosis_norm": "horseshoe kidney",
+        "location_category": "Reproductive and Urinary System",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX1261"
+        ]
+      },
+      {
+        "test_case_id": "MPX1081",
+        "diagnosis": "Acute appendicitis",
+        "diagnosis_norm": "acute appendicitis",
+        "location_category": "Abdomen",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 2,
+        "matching_index_case_ids": [
+          "MPX2028",
+          "MPX2500"
+        ]
+      },
+      {
+        "test_case_id": "MPX1086",
+        "diagnosis": "Pilocytic astrocytoma",
+        "diagnosis_norm": "pilocytic astrocytoma",
+        "location_category": "Head",
+        "modalities": [
+          "CT",
+          "MR"
+        ],
+        "matching_index_case_count": 2,
+        "matching_index_case_ids": [
+          "MPX1284",
+          "MPX2056"
+        ]
+      },
+      {
+        "test_case_id": "MPX1268",
+        "diagnosis": "Adenocarcinoma",
+        "diagnosis_norm": "adenocarcinoma",
+        "location_category": "Head",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX2478"
+        ]
+      },
+      {
+        "test_case_id": "MPX1412",
+        "diagnosis": "Vertebral Artery Dissection",
+        "diagnosis_norm": "vertebral artery dissection",
+        "location_category": "Head",
+        "modalities": [
+          "MR"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX1690"
+        ]
+      },
+      {
+        "test_case_id": "MPX1609",
+        "diagnosis": "Cysticercosis",
+        "diagnosis_norm": "cysticercosis",
+        "location_category": "Head",
+        "modalities": [
+          "CT",
+          "MR"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX1154"
+        ]
+      },
+      {
+        "test_case_id": "MPX1616",
+        "diagnosis": "Adenocarcinoma",
+        "diagnosis_norm": "adenocarcinoma",
+        "location_category": "Abdomen",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX2478"
+        ]
+      },
+      {
+        "test_case_id": "MPX1671",
+        "diagnosis": "Arteriovenous Malformation (AVM)",
+        "diagnosis_norm": "arteriovenous malformation",
+        "location_category": "Head",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 3,
+        "matching_index_case_ids": [
+          "MPX1379",
+          "MPX1997",
+          "MPX2065"
+        ]
+      },
+      {
+        "test_case_id": "MPX1695",
+        "diagnosis": "Tuberous Sclerosis",
+        "diagnosis_norm": "tuberous sclerosis",
+        "location_category": "Head",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 2,
+        "matching_index_case_ids": [
+          "MPX1998",
+          "MPX2174"
+        ]
+      },
+      {
+        "test_case_id": "MPX1886",
+        "diagnosis": "Thyroid Ophthalmopathy",
+        "diagnosis_norm": "thyroid ophthalmopathy",
+        "location_category": "Head",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX2216"
+        ]
+      },
+      {
+        "test_case_id": "MPX1908",
+        "diagnosis": "Chiari I malformation",
+        "diagnosis_norm": "chiari i malformation",
+        "location_category": "Head",
+        "modalities": [
+          "CT",
+          "MR"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX2234"
+        ]
+      },
+      {
+        "test_case_id": "MPX2002",
+        "diagnosis": "Partial Anomalous Pulmonary Venous Return",
+        "diagnosis_norm": "partial anomalous pulmonary venous return",
+        "location_category": "Thorax",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX1235"
+        ]
+      },
+      {
+        "test_case_id": "MPX2128",
+        "diagnosis": "Enchondroma",
+        "diagnosis_norm": "enchondroma",
+        "location_category": "Spine and Muscles",
+        "modalities": [
+          "MR"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX2456"
+        ]
+      },
+      {
+        "test_case_id": "MPX2263",
+        "diagnosis": "Empyema",
+        "diagnosis_norm": "empyema",
+        "location_category": "Thorax",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX2608"
+        ]
+      },
+      {
+        "test_case_id": "MPX2266",
+        "diagnosis": "Glioblastoma Multiforme",
+        "diagnosis_norm": "glioblastoma multiforme",
+        "location_category": "Head",
+        "modalities": [
+          "CT",
+          "MR"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX1429"
+        ]
+      },
+      {
+        "test_case_id": "MPX2289",
+        "diagnosis": "Right aortic arch with aberrant left subclavian artery",
+        "diagnosis_norm": "right aortic arch with aberrant left subclavian artery",
+        "location_category": "Thorax",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX1312"
+        ]
+      },
+      {
+        "test_case_id": "MPX2336",
+        "diagnosis": "Cerebellar hemangioblastoma",
+        "diagnosis_norm": "cerebellar hemangioblastoma",
+        "location_category": "Head",
+        "modalities": [
+          "CT",
+          "MR"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX2425"
+        ]
+      },
+      {
+        "test_case_id": "MPX2351",
+        "diagnosis": "Osteochondritis dissecans",
+        "diagnosis_norm": "osteochondritis dissecans",
+        "location_category": "Spine and Muscles",
+        "modalities": [
+          "MR"
+        ],
+        "matching_index_case_count": 2,
+        "matching_index_case_ids": [
+          "MPX1231",
+          "MPX2069"
+        ]
+      },
+      {
+        "test_case_id": "MPX2372",
+        "diagnosis": "Giant Cell Tumor",
+        "diagnosis_norm": "giant cell tumor",
+        "location_category": "Spine and Muscles",
+        "modalities": [
+          "MR"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX2480"
+        ]
+      },
+      {
+        "test_case_id": "MPX2385",
+        "diagnosis": "mucus plug",
+        "diagnosis_norm": "mucus plug",
+        "location_category": "Thorax",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX1460"
+        ]
+      },
+      {
+        "test_case_id": "MPX2498",
+        "diagnosis": "Right aortic arch with aberrant left subclavian artery",
+        "diagnosis_norm": "right aortic arch with aberrant left subclavian artery",
+        "location_category": "Thorax",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX1312"
+        ]
+      },
+      {
+        "test_case_id": "MPX2531",
+        "diagnosis": "Citrobacter koseri osteomyelitis/discitis",
+        "diagnosis_norm": "citrobacter koseri osteomyelitis discitis",
+        "location_category": "Spine and Muscles",
+        "modalities": [
+          "CT",
+          "MR"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX2046"
+        ]
+      },
+      {
+        "test_case_id": "MPX2583",
+        "diagnosis": "Hiatal Hernia",
+        "diagnosis_norm": "hiatal hernia",
+        "location_category": "Abdomen",
+        "modalities": [
+          "CT"
+        ],
+        "matching_index_case_count": 1,
+        "matching_index_case_ids": [
+          "MPX2015"
+        ]
+      }
+    ]
+  }
+}
