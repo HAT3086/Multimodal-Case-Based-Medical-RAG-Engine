@@ -12,6 +12,7 @@ requires-python = ">=3.11,<3.13"
 #   uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 dependencies = [
     "transformers>=4.49.0,<5.0.0",
+    "sentencepiece>=0.2.0",
     "open-clip-torch>=2.29.0",
     "timm>=1.0.9",
     "qdrant-client>=1.12.0",

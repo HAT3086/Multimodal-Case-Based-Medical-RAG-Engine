@@ -11,7 +11,7 @@ See [ROADMAP.md](ROADMAP.md) for the live 4-week milestone tracker.
 ## Project Status
 
 - **Week 1 — Foundations, Data Audit & Leak-Free Splits:** **Done (7/7)**
-- **Week 2 — Dual Encoders (`BiomedCLIP` + `MedSigLIP-448`), BM25 & Qdrant Hybrid Retrieval:** Not Started
+- **Week 2 — Dual Encoders (`BiomedCLIP` + `MedSigLIP-448`), BM25 & Qdrant Hybrid Retrieval:** **Done (8/8)**
 - **Week 3 — FastAPI Service, Grounded VLM Synthesis & Citation Verification:** Not Started
 - **Week 4 — Research Ablations, PACS-Style React UI & Final Report:** Not Started
 
@@ -46,6 +46,41 @@ Run the entire MedPix 2.0 acquisition, integrity audit, patient-level splitting,
 ```
 
 *(Raw medical images in `data/raw/` and generated JSONL files are gitignored; the dataset is fetched cleanly from `CHILab1/MedPix-2.0`.)*
+
+---
+
+## Week 2: Multimodal Indexing & Hybrid Retrieval
+
+Both vision-language encoders share a pluggable `BaseMultimodalEncoder` interface with thread-safe lazy singleton caching (`src/medrag/encoders/`). Every `index`-split scan is stored in Qdrant (`src/medrag/vectordb/`) with:
+- **Two named Cosine dense vectors:** `image` and `text`
+- **One exact Okapi BM25 sparse vector:** `lexical` (`4,737` clinical terms fit strictly on the `index` split — IDF on document vectors only, log-TF on query vectors to avoid double-counting)
+- **Six filterable payload fields:** `modality`, `location_category`, `location`, `plane`, `case_id`, `topic_category`
+
+`HybridRetriever` (`src/medrag/retrieval/`) supports **5 ablation modes** (`image_only`, `cross_modal`, `text_only`, `weighted_fusion`, `rrf_hybrid`), metadata pre-filtering, and strict **`case_id` deduplication** (over-fetching `max(top_k × 12, 60)` candidates so multi-slice patients never starve unique top-k results).
+
+```powershell
+# 1. Fit clinical BM25 vocabulary strictly on the index split
+.venv\Scripts\python.exe scripts\fit_bm25.py
+
+# 2. Index MedPix 2.0 index split for BiomedCLIP and MedSigLIP-448 (run smoke test on held-out case)
+#    Note: gated google/medsiglip-448 requires accepting the HAI-DEF license on Hugging Face
+#    and setting a read-only HF_TOKEN in .env (gitignored).
+.venv\Scripts\python.exe scripts\index_corpus.py --encoder both --recreate --smoke-test
+```
+
+### Verified Dual-Encoder Indexing (RTX 4060 Laptop GPU, `QDRANT_MODE=local`)
+
+| Metric | `medpix_biomedclip` | `medpix_medsiglip` |
+|---|---:|---:|
+| Points / Unique Patients | `1,605` / `536` | `1,605` / `536` |
+| Dim / Image Size / Text Budget | `512d` / `224px` / `256` tok | `1152d` / `448px` / `64` tok |
+| Reference Text View | `index_text_full` | `index_text_compact` |
+| Image Encode Time (Throughput) | **`8.87s`** (`181.0 img/s`) | `134.27s` (`12.0 img/s`) |
+| Text Encode Time (Throughput) | `6.76s` (`237.5 txt/s`) | **`5.67s`** (`283.2 txt/s`) |
+| Qdrant Upsert Time | `3.97s` | `4.16s` |
+| Peak CUDA VRAM | `1,134.3 MB` | `2,136.6 MB` |
+
+Total local Qdrant footprint (both collections combined): **`57.18 MB`** in `data/qdrant_local/` (gitignored).
 
 ---
 

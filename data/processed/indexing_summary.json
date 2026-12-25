@@ -1,0 +1,87 @@
+{
+  "timestamp": "2026-12-25T15:40:03Z",
+  "qdrant_mode": "local",
+  "bm25_vocab_terms": 4737,
+  "encoders": {
+    "biomedclip": {
+      "encoder": "biomedclip",
+      "collection": "medpix_biomedclip",
+      "model_id": "hf-hub:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224",
+      "device": "cuda",
+      "embedding_dim": 512,
+      "image_size": 224,
+      "max_text_tokens": 256,
+      "text_field_used": "index_text_full",
+      "batch_size": 32,
+      "points_indexed": 1605,
+      "unique_cases_indexed": 536,
+      "load_sec": 9.12,
+      "image_encode_sec": 8.87,
+      "image_throughput_ips": 181.02,
+      "text_encode_sec": 6.76,
+      "text_throughput_tps": 237.5,
+      "upsert_sec": 3.97,
+      "peak_vram_mb": 1134.3,
+      "smoke_test": {
+        "query_case_id": "MPX1024",
+        "query_image_id": "MPX1024_synpic40275",
+        "query_diagnosis": "Left upper lobe collapse caused by an enlarging, obstructing small cell lung carcinoma.",
+        "latency_ms": {
+          "encode_ms": 27.28,
+          "search_ms": 156.24,
+          "fusion_ms": 0.74,
+          "total_ms": 184.27
+        },
+        "top5_case_ids": [
+          "MPX1965",
+          "MPX1713",
+          "MPX1984",
+          "MPX1201",
+          "MPX2479"
+        ],
+        "top1_diagnosis": "Classical Hodgkin's Lymphoma, nodular sclerosing type",
+        "unique_cases_returned": 5
+      }
+    },
+    "medsiglip": {
+      "encoder": "medsiglip",
+      "collection": "medpix_medsiglip",
+      "model_id": "google/medsiglip-448",
+      "device": "cuda",
+      "embedding_dim": 1152,
+      "image_size": 448,
+      "max_text_tokens": 64,
+      "text_field_used": "index_text_compact",
+      "batch_size": 16,
+      "points_indexed": 1605,
+      "unique_cases_indexed": 536,
+      "load_sec": 8.89,
+      "image_encode_sec": 134.27,
+      "image_throughput_ips": 11.95,
+      "text_encode_sec": 5.67,
+      "text_throughput_tps": 283.16,
+      "upsert_sec": 4.16,
+      "peak_vram_mb": 2136.6,
+      "smoke_test": {
+        "query_case_id": "MPX1024",
+        "query_image_id": "MPX1024_synpic40275",
+        "query_diagnosis": "Left upper lobe collapse caused by an enlarging, obstructing small cell lung carcinoma.",
+        "latency_ms": {
+          "encode_ms": 98.88,
+          "search_ms": 150.52,
+          "fusion_ms": 0.54,
+          "total_ms": 249.94
+        },
+        "top5_case_ids": [
+          "MPX2228",
+          "MPX2494",
+          "MPX1058",
+          "MPX2015",
+          "MPX1298"
+        ],
+        "top1_diagnosis": "Pulmonary Embolism",
+        "unique_cases_returned": 5
+      }
+    }
+  }
+}

@@ -12,8 +12,8 @@
 | **Hardware** | NVIDIA GeForce RTX 4060 Laptop GPU (8 GB VRAM), 16 GB RAM, ~180 GB free on `D:` | Ready |
 | **Python Environment** | `uv`-managed Python 3.12 + CUDA PyTorch (`.venv/`) | Preserved |
 | **Dataset (Raw)** | MedPix 2.0 (`data/raw/medpix2/` — 671 cases, 2,050 CT/MR PNGs, `Case_topic.json`, `Descriptions.json`) | Preserved |
-| **Vector DB** | Qdrant (Docker server or persistent local disk fallback) | Planned (Week 1–2) |
-| **Encoders** | `BiomedCLIP` (512-dim, 224px, 256 tok, ungated) & `MedSigLIP-448` (1152-dim, 448px, 64 tok, gated) | Planned (Week 2) |
+| **Vector DB** | Qdrant (Docker server or persistent local disk fallback — `57.18 MB` total) | Active (local) |
+| **Encoders** | `BiomedCLIP` (512d, 224px, 256 tok) & `MedSigLIP-448` (1152d, 448px, 64 tok) | Indexed (`1,605` pts / `536` cases each) |
 | **VLM Backend** | Google AI Studio Free Tier (`gemini-2.5-flash`) + Local Ollama fallback (`qwen2.5vl:3b` / `gemma3:4b`) | Planned (Week 3) |
 | **API & UI** | FastAPI + React/Vite/TypeScript/Tailwind PACS-style Workstation | Planned (Week 3–4) |
 | **Git Repository** | [HAT3086/Multimodal-Case-Based-Medical-RAG-Engine](https://github.com/HAT3086/Multimodal-Case-Based-Medical-RAG-Engine) (`origin/main` linked, SHA-256) | Linked |
@@ -26,7 +26,7 @@
 |---|---|---|---|
 | **Setup** | Option A cleanup, `.gitignore`, Git init, 4-Week Roadmap | `chore: initialize repo & roadmap` | Done |
 | **Week 1** | Foundations, MedPix 2.0 Data Audit & Leak-Free Patient Split | `feat(data): verified MedPix 2.0 audit & splits` | Done (7/7) |
-| **Week 2** | Shared Multimodal Space (BiomedCLIP + MedSigLIP) & Hybrid Retrieval | `feat(retrieval): Qdrant named-vector hybrid engine` | Not Started |
+| **Week 2** | Shared Multimodal Space (BiomedCLIP + MedSigLIP) & Hybrid Retrieval | `feat(retrieval): Qdrant named-vector hybrid engine` | Done (8/8) |
 | **Week 3** | FastAPI Service, Grounded VLM Synthesis & Citation Verification | `feat(api): FastAPI + grounded VLM + citation audit` | Not Started |
 | **Week 4** | Research Benchmarking, Clinical PACS UI & Portfolio/Lab Polish | `feat(eval,ui): full ablations, React UI & README` | Not Started |
 
@@ -44,14 +44,14 @@
 - [x] *Deliverable:* Reproducible dataset pipeline + audit report (`dataset_stats.json`) + passing Week 1 tests + Git commit.
 
 ### Week 2 — Shared Multimodal Embedding Space & Hybrid Retrieval Engine
-- [ ] Build pluggable `BaseMultimodalEncoder` interface with lazy singleton registry.
-- [ ] Implement **BiomedCLIP** encoder (224px image, 256-token PubMedBERT text, 512-dim L2-normalized).
-- [ ] Implement **MedSigLIP-448** encoder (448px image, 64-token text, 1152-dim L2-normalized) with compact high-signal text view and gated-access error guidance.
-- [ ] Build clinical **BM25 sparse encoder** fit strictly on the `index` split (no test-set IDF leakage).
-- [ ] Implement `MedPixQdrantStore` with named dense vectors (`image`, `text`), sparse lexical vector (`lexical`), and payload indexes (`modality`, `location_category`, `location`, `plane`, `case_id`, `topic_category`).
-- [ ] Build `HybridRetriever` supporting 5 ablation modes: `image_only`, `cross_modal`, `text_only`, `weighted_fusion`, and `rrf_hybrid`, with metadata pre-filtering and strict `case_id` deduplication.
-- [ ] Index MedPix 2.0 `index` split for BiomedCLIP (and MedSigLIP once `HF_TOKEN` is configured).
-- [ ] *Deliverable:* Indexed Qdrant collections + passing retrieval/filter/dedup tests + Git commit.
+- [x] Build pluggable `BaseMultimodalEncoder` interface with lazy singleton registry.
+- [x] Implement **BiomedCLIP** encoder (224px image, 256-token PubMedBERT text, 512-dim L2-normalized).
+- [x] Implement **MedSigLIP-448** encoder (448px image, 64-token text, 1152-dim L2-normalized) with compact high-signal text view and gated-access error guidance.
+- [x] Build clinical **BM25 sparse encoder** fit strictly on the `index` split (no test-set IDF leakage).
+- [x] Implement `MedPixQdrantStore` with named dense vectors (`image`, `text`), sparse lexical vector (`lexical`), and payload indexes (`modality`, `location_category`, `location`, `plane`, `case_id`, `topic_category`).
+- [x] Build `HybridRetriever` supporting 5 ablation modes: `image_only`, `cross_modal`, `text_only`, `weighted_fusion`, and `rrf_hybrid`, with metadata pre-filtering and strict `case_id` deduplication.
+- [x] Index MedPix 2.0 `index` split for BiomedCLIP (and MedSigLIP once `HF_TOKEN` is configured).
+- [x] *Deliverable:* Indexed Qdrant collections + passing retrieval/filter/dedup tests + Git commit.
 
 ### Week 3 — FastAPI Service, Grounded VLM Synthesis & Citation Verification
 - [ ] Implement provider-agnostic `BaseVLMClient` with SHA-256 disk caching (saves free-tier API quota and ensures reproducible reruns).
@@ -85,7 +85,7 @@
 
 ## Prerequisite / Account Checklist (User Action)
 - [x] Share **GitHub repository URL** so `origin` can be linked when ready to push.
-- [ ] *(Before Week 2 MedSigLIP run)* Accept HAI-DEF license at `https://huggingface.co/google/medsiglip-448` and create a free read-only `HF_TOKEN`.
+- [x] *(Before Week 2 MedSigLIP run)* Accept HAI-DEF license at `https://huggingface.co/google/medsiglip-448` and create a free read-only `HF_TOKEN`.
 - [ ] *(Before Week 3 VLM synthesis)* Choose free VLM path:
   - **Option A:** Free API key from Google AI Studio (`https://aistudio.google.com/apikey`), *or*
   - **Option B:** Local Ollama (`ollama pull qwen2.5vl:3b` for private offline inference on RTX 4060).
