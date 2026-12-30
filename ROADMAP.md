@@ -14,8 +14,8 @@
 | **Dataset (Raw)** | MedPix 2.0 (`data/raw/medpix2/` — 671 cases, 2,050 CT/MR PNGs, `Case_topic.json`, `Descriptions.json`) | Preserved |
 | **Vector DB** | Qdrant (Docker server or persistent local disk fallback — `57.18 MB` total) | Active (local) |
 | **Encoders** | `BiomedCLIP` (512d, 224px, 256 tok) & `MedSigLIP-448` (1152d, 448px, 64 tok) | Indexed (`1,605` pts / `536` cases each) |
-| **VLM Backend** | Google AI Studio Free Tier (`gemini-2.5-flash`) + Local Ollama fallback (`qwen2.5vl:3b` / `gemma3:4b`) | Planned (Week 3) |
-| **API & UI** | FastAPI + React/Vite/TypeScript/Tailwind PACS-style Workstation | Planned (Week 3–4) |
+| **VLM Backend** | Google AI Studio Free Tier (`gemini-3.5-flash-lite`) + Local Ollama fallback (`qwen2.5vl:3b` / `gemma3:4b`) | Active (`gemini-3.5-flash-lite`, cached) |
+| **API & UI** | FastAPI + React/Vite/TypeScript/Tailwind PACS-style Workstation | FastAPI Ready (9 endpoints); UI Planned (Week 4) |
 | **Git Repository** | [HAT3086/Multimodal-Case-Based-Medical-RAG-Engine](https://github.com/HAT3086/Multimodal-Case-Based-Medical-RAG-Engine) (`origin/main` linked, SHA-256) | Linked |
 
 ---
@@ -27,7 +27,7 @@
 | **Setup** | Option A cleanup, `.gitignore`, Git init, 4-Week Roadmap | `chore: initialize repo & roadmap` | Done |
 | **Week 1** | Foundations, MedPix 2.0 Data Audit & Leak-Free Patient Split | `feat(data): verified MedPix 2.0 audit & splits` | Done (7/7) |
 | **Week 2** | Shared Multimodal Space (BiomedCLIP + MedSigLIP) & Hybrid Retrieval | `feat(retrieval): Qdrant named-vector hybrid engine` | Done (8/8) |
-| **Week 3** | FastAPI Service, Grounded VLM Synthesis & Citation Verification | `feat(api): FastAPI + grounded VLM + citation audit` | Not Started |
+| **Week 3** | FastAPI Service, Grounded VLM Synthesis & Citation Verification | `feat(api): FastAPI + grounded VLM + citation audit` | Done (7/7) |
 | **Week 4** | Research Benchmarking, Clinical PACS UI & Portfolio/Lab Polish | `feat(eval,ui): full ablations, React UI & README` | Not Started |
 
 ---
@@ -54,13 +54,13 @@
 - [x] *Deliverable:* Indexed Qdrant collections + passing retrieval/filter/dedup tests + Git commit.
 
 ### Week 3 — FastAPI Service, Grounded VLM Synthesis & Citation Verification
-- [ ] Implement provider-agnostic `BaseVLMClient` with SHA-256 disk caching (saves free-tier API quota and ensures reproducible reruns).
-- [ ] Implement **Gemini AI Studio Free Tier** client (`google-genai`, RPM rate limiter, 429/503 exponential backoff) and **Local Ollama** client (8 GB VRAM-friendly image resizing).
-- [ ] Design matched **Zero-Shot Baseline** vs. **Case-Based RAG** clinical prompt templates outputting structured JSON (summary, visual findings, comparative reasoning, top-3 ranked differentials, caveats, `[Case MPXxxxx]` citations).
-- [ ] Implement automated **citation faithfulness verifier** (valid vs. hallucinated case IDs, citation precision, grounded differential ratio).
-- [ ] Build FastAPI endpoints: `/api/health`, `/api/filters`, `/api/samples`, `/api/cases/{case_id}`, `/api/images/{filename}`, `/api/retrieve`, `/api/analyze` (`rag` | `zero_shot` | `compare`), `/api/benchmarks`, `/api/stats`.
-- [ ] Write citation verification & FastAPI integration tests.
-- [ ] *Deliverable:* Live tested API with Swagger docs + verified side-by-side Zero-Shot vs. RAG synthesis + Git commit.
+- [x] Implement provider-agnostic `BaseVLMClient` with SHA-256 disk caching (saves free-tier API quota and ensures reproducible reruns).
+- [x] Implement **Gemini AI Studio Free Tier** client (`google-genai`, RPM rate limiter, 429/503 exponential backoff) and **Local Ollama** client (8 GB VRAM-friendly image resizing).
+- [x] Design matched **Zero-Shot Baseline** vs. **Case-Based RAG** clinical prompt templates outputting structured JSON (summary, visual findings, comparative reasoning, top-3 ranked differentials, caveats, `[Case MPXxxxx]` citations).
+- [x] Implement automated **citation faithfulness verifier** (valid vs. hallucinated case IDs, citation precision, grounded differential ratio).
+- [x] Build FastAPI endpoints: `/api/health`, `/api/filters`, `/api/samples`, `/api/cases/{case_id}`, `/api/images/{filename}`, `/api/retrieve`, `/api/analyze` (`rag` | `zero_shot` | `compare`), `/api/benchmarks`, `/api/stats`.
+- [x] Write citation verification & FastAPI integration tests.
+- [x] *Deliverable:* Live tested API with Swagger docs + verified side-by-side Zero-Shot vs. RAG synthesis + Git commit.
 
 ### Week 4 — Research Benchmarking, Clinical PACS UI & Portfolio/Lab Polish
 - [ ] Run multi-granularity retrieval ablation suite (Recall@1/5/10, MRR@5, nDCG@5) across **BiomedCLIP vs. MedSigLIP**, all 5 fusion strategies, and filtered vs. unfiltered search, with **95% bootstrap CIs** and **p50/p95 latency breakdowns**.
@@ -78,7 +78,7 @@
 ## Future / Lab Research Extensions (Post-Week 4 Backlog)
 - [ ] **Cross-Dataset Generalization:** Evaluate retrieval transfer on MIMIC-CXR (pending PhysioNet credentialing) or CheXpert.
 - [ ] **Hard-Negative Fine-Tuning:** Contrastive fine-tuning of image/text projection heads on same-organ, different-pathology hard negatives.
-- [ ] **VLM Ablations:** Compare `gemini-2.5-flash` vs. `qwen2.5vl:3b` vs. `MedGemma-4B-IT` and quantify hallucination reduction vs. context length (`top_k = 1, 3, 5, 7`).
+- [ ] **VLM Ablations:** Compare `gemini-3.5-flash-lite` vs. `qwen2.5vl:3b` vs. `MedGemma-4B-IT` and quantify hallucination reduction vs. context length (`top_k = 1, 3, 5, 7`).
 - [ ] **Clinician-Style Rubric Evaluation:** Add blinded LLM-as-a-judge (0/1/2 diagnostic equivalence rubric) + failure mode taxonomy (anatomy mismatch, rare-case tail, modality ambiguity).
 
 ---
@@ -86,7 +86,7 @@
 ## Prerequisite / Account Checklist (User Action)
 - [x] Share **GitHub repository URL** so `origin` can be linked when ready to push.
 - [x] *(Before Week 2 MedSigLIP run)* Accept HAI-DEF license at `https://huggingface.co/google/medsiglip-448` and create a free read-only `HF_TOKEN`.
-- [ ] *(Before Week 3 VLM synthesis)* Choose free VLM path:
-  - **Option A:** Free API key from Google AI Studio (`https://aistudio.google.com/apikey`), *or*
+- [x] *(Before Week 3 VLM synthesis)* Choose free VLM path:
+  - **Option A:** Free API key from Google AI Studio (`https://aistudio.google.com/apikey`) — **configured & verified (`gemini-3.5-flash-lite`)**, *or*
   - **Option B:** Local Ollama (`ollama pull qwen2.5vl:3b` for private offline inference on RTX 4060).
 - [ ] *(Optional)* Start Docker Desktop if you want containerized Qdrant Server instead of persistent local disk mode.
