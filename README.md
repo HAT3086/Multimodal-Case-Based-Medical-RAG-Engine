@@ -12,7 +12,7 @@ See [ROADMAP.md](ROADMAP.md) for the live 4-week milestone tracker.
 
 - **Week 1 — Foundations, Data Audit & Leak-Free Splits:** **Done (7/7)**
 - **Week 2 — Dual Encoders (`BiomedCLIP` + `MedSigLIP-448`), BM25 & Qdrant Hybrid Retrieval:** **Done (8/8)**
-- **Week 3 — FastAPI Service, Grounded VLM Synthesis & Citation Verification:** Not Started
+- **Week 3 — FastAPI Service, Grounded VLM Synthesis & Citation Verification:** **Done (7/7)**
 - **Week 4 — Research Ablations, PACS-Style React UI & Final Report:** Not Started
 
 ---
@@ -81,6 +81,39 @@ Both vision-language encoders share a pluggable `BaseMultimodalEncoder` interfac
 | Peak CUDA VRAM | `1,134.3 MB` | `2,136.6 MB` |
 
 Total local Qdrant footprint (both collections combined): **`57.18 MB`** in `data/qdrant_local/` (gitignored).
+
+---
+
+## Week 3: Grounded VLM Synthesis, Citation Verification & FastAPI Service
+
+### VLM Abstraction, Caching & Free Backends (`src/medrag/vlm/`)
+- **`BaseVLMClient` + SHA-256 Disk Cache (`cache.py`):** Thread-safe sharded JSON cache (`data/cache/vlm/`, gitignored) keyed by provider, model, prompts, generation config, and format-independent RGB pixel hashes — saves free-tier quota and ensures reproducible reruns.
+- **`GeminiVLMClient` (`gemini_client.py`):** Uses the official `google-genai` SDK against **Google AI Studio Free Tier** (default `gemini-3.5-flash-lite`, \$0, rate-limited) with a thread-safe sliding-window RPM limiter, exponential backoff + jitter on `429`/`500`/`502`/`503`/`504`/timeouts, fast-fail on auth errors, and lossless PNG multimodal inputs.
+- **`LocalOllamaVLMClient` (`local_client.py`):** Calls an OpenAI-compatible local server (default `http://localhost:11434/v1`, `qwen2.5vl:3b`) with 8 GB VRAM-friendly JPEG resizing (`max_image_side=448`) and automatic `response_format` fallback.
+- **`MockVLMClient` (`mock_client.py`):** Deterministic offline preview/test client (`is_mock=True`); explicitly excluded from `/api/benchmarks` so synthetic outputs never pollute real research metrics.
+- **Matched Prompts & Citation Verification (`prompts.py`, `citation.py`):** Paired **Zero-Shot Baseline** vs. **Case-Based RAG** templates emitting structured JSON (`summary`, `key_visual_findings`, `comparative_reasoning`, top-3 ranked `differentials`, `caveats`, `[Case MPXxxxx]` citations), audited automatically for valid vs. hallucinated case IDs, citation precision, and grounded differential ratio.
+
+### FastAPI Service (`src/medrag/api/`)
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Non-secret status for Qdrant, encoders, BM25 vocab, VLM backend & corpus counts |
+| `GET` | `/api/filters` | Distinct metadata facets & counts computed strictly from the `index` split |
+| `GET` | `/api/samples` | Curated held-out `test` cases with isolated `ground_truth` & feasibility flag |
+| `GET` | `/api/cases/{case_id}` | Full case detail and all associated image slices |
+| `GET` | `/api/images/{filename}` | Path-traversal-safe PNG serving from `data/raw/medpix2/images/` |
+| `POST` | `/api/retrieve` | Hybrid retrieval (upload/sample/notes, encoder, 5 fusion modes, pre-filters, dedup) |
+| `POST` | `/api/analyze` | `rag` \| `zero_shot` \| `compare` VLM synthesis with automated citation verification |
+| `GET` | `/api/benchmarks` | Real benchmark JSONs & figures from `eval/results/` (mock runs excluded) |
+| `GET` | `/api/stats` | Dataset stats, indexing summary, text-separation audit & raw audit summary |
+
+```powershell
+# Run the API server locally (Swagger UI at http://127.0.0.1:8000/docs)
+.venv\Scripts\uvicorn.exe medrag.api.app:app --host 127.0.0.1 --port 8000
+
+# Run all 100 offline unit & integration tests
+.venv\Scripts\python.exe -m pytest -v
+```
 
 ---
 

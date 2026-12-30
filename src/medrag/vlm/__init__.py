@@ -1,0 +1,108 @@
+"""Provider-agnostic VLM synthesis package with SHA-256 disk caching."""
+
+from medrag.vlm.base import (
+    BaseVLMClient,
+    VLMConfigurationError,
+    VLMError,
+    VLMRateLimitError,
+    image_to_bytes,
+    image_to_data_url,
+    normalize_labeled_images,
+    prepare_image,
+)
+from medrag.vlm.cache import (
+    CACHE_SCHEMA_VERSION,
+    VLMDiskCache,
+    compute_cache_key,
+    hash_pil_image,
+)
+from medrag.vlm.citation import (
+    aggregate_citation_metrics,
+    attach_citation_verification,
+    extract_inline_case_ids,
+    extract_structured_case_ids,
+    verify_citations,
+)
+from medrag.vlm.factory import (
+    create_vlm_client,
+    is_gemini_configured,
+    is_local_vlm_reachable,
+    resolve_vlm_provider,
+    vlm_status,
+)
+from medrag.vlm.gemini_client import GeminiVLMClient, SlidingWindowRateLimiter
+from medrag.vlm.local_client import LocalOllamaVLMClient
+from medrag.vlm.mock_client import MockVLMClient
+from medrag.vlm.prompts import (
+    PROMPT_VERSION,
+    REQUIRED_JSON_KEYS,
+    BuiltPrompt,
+    QueryContext,
+    build_rag_prompt,
+    build_synthesis_prompt,
+    build_zero_shot_prompt,
+    format_query_section,
+    format_reference_case,
+    load_reference_images,
+)
+from medrag.vlm.schemas import (
+    CitationVerification,
+    ClinicalSynthesis,
+    DifferentialItem,
+    LabeledImage,
+    VLMResponse,
+    VLMUsage,
+    dedupe_preserve_order,
+    extract_json_object,
+    normalize_case_id_token,
+    parse_clinical_synthesis,
+)
+
+__all__ = [
+    "BaseVLMClient",
+    "BuiltPrompt",
+    "CACHE_SCHEMA_VERSION",
+    "CitationVerification",
+    "ClinicalSynthesis",
+    "DifferentialItem",
+    "GeminiVLMClient",
+    "LabeledImage",
+    "LocalOllamaVLMClient",
+    "MockVLMClient",
+    "PROMPT_VERSION",
+    "QueryContext",
+    "REQUIRED_JSON_KEYS",
+    "SlidingWindowRateLimiter",
+    "VLMConfigurationError",
+    "VLMDiskCache",
+    "VLMError",
+    "VLMRateLimitError",
+    "VLMResponse",
+    "VLMUsage",
+    "aggregate_citation_metrics",
+    "attach_citation_verification",
+    "build_rag_prompt",
+    "build_synthesis_prompt",
+    "build_zero_shot_prompt",
+    "compute_cache_key",
+    "create_vlm_client",
+    "dedupe_preserve_order",
+    "extract_inline_case_ids",
+    "extract_json_object",
+    "extract_structured_case_ids",
+    "format_query_section",
+    "format_reference_case",
+    "hash_pil_image",
+    "image_to_bytes",
+    "image_to_data_url",
+    "is_gemini_configured",
+    "is_local_vlm_reachable",
+    "load_reference_images",
+    "normalize_case_id_token",
+    "normalize_labeled_images",
+    "parse_clinical_synthesis",
+    "prepare_image",
+    "resolve_vlm_provider",
+    "verify_citations",
+    "vlm_status",
+]

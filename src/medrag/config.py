@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     # VLM backend
     vlm_provider: Literal["auto", "gemini", "local", "mock"] = "auto"
     gemini_api_key: str | None = None
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     gemini_rpm: int = 10
     local_vlm_base_url: str = "http://localhost:11434/v1"
     local_vlm_model: str = "qwen2.5vl:3b"
